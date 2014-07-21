@@ -51,5 +51,5 @@ request_classifier = repoze.who.classifiers:default_request_classifier
 ```
 
 **Additional notes**:
-* This extension only works when your CKAN instance is working over HTTPS, since OAuth 2.0 depends on it. 
+* This extension only works when your CKAN instance is working over HTTPS, since OAuth 2.0 depends on it. You can follow the [Starting CKAN over HTTPs tutorial](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs) to learn how to do that. 
 * The callback URL that you should set on your OAuth 2.0 is: `https://YOUR_CKAN_INSTANCE/oauth2/callback`, replacing `YOUR_CKAN_INSTANCE` by the machine and port where your CKAN instance is running. 
