@@ -1,1 +1,1 @@
-Welcome to the ckanext-oauth2 wiki!
+Welcome to the `CKAN OAuth2` extension wiki!
