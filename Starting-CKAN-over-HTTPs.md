@@ -59,9 +59,12 @@ WSGISocketPrefix /var/run/wsgi
 </VirtualHost>
 ```
 
-Finally, it's necessary to execute these commands:
+Finally, run these commands:
 
 ```
 $ sudo a2enmod rewrite
 $ sudo a2enmod ssl
 $ sudo service apache2 restart
+```
+
+Now you should be able to access your CKAN instance by accessing `https://YOUR_HOST`
