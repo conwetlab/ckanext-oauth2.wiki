@@ -37,6 +37,7 @@ uwsgi_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
 
 server {
     listen 80;
+    server_name <YOUR_SERVER_NAME>;
     rewrite ^ https://$server_name$request_uri? permanent;
 }
 
