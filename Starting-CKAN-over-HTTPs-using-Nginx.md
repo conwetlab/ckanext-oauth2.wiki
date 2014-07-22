@@ -1,16 +1,9 @@
-Nginx is used together with CKAN in order to get a cache system. If you don't want to loose this cache system, you can also start a CKAN instance using only a Nginx server. To do so, first of all you have to stop Apache:
-
+Nginx is used together with CKAN in order to get a cache system. If you don't want to loose this cache system, you can also start a CKAN instance using only a Nginx server. To do so, first of all you have to avoid Apache to start the CKAN instance. You can do it by running the following command:
 ```
-$ sudo service apache2 stop
-```
-
-> If you want to avoid Apache to start up on every reboot, execute the following command:
-
-> ```
- $ sudo update-rc.d -f apache2 remove
+$ sudo a2dissite ckan_default
 ```
 
-Once that Apache is stopped, **enter your virtuanenv** and install `uwsgi`:
+Once that the site has been disabled, **enter your virtuanenv** and install `uwsgi`:
 ```
 $ pip install uwsgi
 ```
