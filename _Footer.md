@@ -1,3 +1,5 @@
 1. [Activating & Installing the plugin](https://github.com/conwetlab/ckanext-oauth2/wiki/Activating-and-Installing)
 2. [Starting CKAN over HTTPs](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs)
+  1. [Starting CKAN over HTTPs using Apache](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs-using-Apache)
+  2. [Starting CKAN over HTTPs using Nginx](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs-using-Nginx)
 3. [How it works?](https://github.com/conwetlab/ckanext-oauth2/wiki/How-it-works%3F)
