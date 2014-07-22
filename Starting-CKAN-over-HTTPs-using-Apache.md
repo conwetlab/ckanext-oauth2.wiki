@@ -4,13 +4,13 @@ CKAN uses Nginx and Apache2 by default. However, in this case you will learn how
 $ sudo service nginx stop
 ```
 
-Take into account that the nginx service will start every time you reboot your machine. If you want to avoid this, please execute the following command:
+> Take into account that the nginx service will start every time you reboot your machine. If you want to avoid this, please execute the following command:
 
-```
+> ```
 $ sudo update-rc.d -f nginx remove
 ```
 
-Once that the nginx server is stopped, we should modify the Apache configuration. First, modify the `/etc/apache2/ports.conf` file and replace the following two lines:
+Once that the Nginx server is stopped, we should modify the Apache configuration. First, modify the `/etc/apache2/ports.conf` file and replace the following two lines:
 
 ```
 NameVirtualHost *:8080
@@ -24,7 +24,7 @@ by these ones:
 # Listen 8080
 ```
 
-Then, we have to modify the site configuration. To do so, we have to modify the `/etc/apache2/sites-available/ckan_default` file and replace it content by the following one:
+Then, we have to modify the site configuration. To do so, we have to modify the `/etc/apache2/sites-available/ckan_default` file and replace its content by the following one:
 
 ```
 WSGISocketPrefix /var/run/wsgi
