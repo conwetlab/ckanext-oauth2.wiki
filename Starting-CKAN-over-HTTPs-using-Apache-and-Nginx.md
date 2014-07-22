@@ -1,7 +1,7 @@
 If you like, you can also use Apache and Nginx to start your CKAN instance over HTTPs. The architecture will be the following one:
 
-* Apache will be listening **locally** on the `8080` port (HTTP).
-* Nginx will be listening on the `443` port (HTTPs) and will proxy all the request to Apache.
+* Apache will be listening **locally** on the port `8080` (HTTP).
+* Nginx will be listening on the port `443` (HTTPs) and will proxy all the request to Apache.
 
 First of all, you have to modify the `/etc/ckan/default/apache.wsgi` file and replace its content by the following one:
 
@@ -24,15 +24,14 @@ def application(environ, start_response):
 
 As can be seen, the application returned is manipulated and `wsgi.url_scheme` is changed according to the `X_URL_SCHEME` header. This header will be set by the proxy as you will see in the next lines. 
 
-Then, modify your Apache ports configuration (`/etc/apache2/ports.conf`) and replace all the occurrences of `Listen 443` by `# Listen 443`. If you don't perform this change, Apache will also start in the `443` port and Nginx won't be able to run in this port. In addition, you have to ensure that CKAN is only accesible locally. To do so, you have to add the following lines:
+Then, modify your Apache ports configuration (`/etc/apache2/ports.conf`) and replace its content by the following one. This configuration avoids Apache to listen on the port `443` and ensures that CKAN is only accesible locally:
+
 ```
 NameVirtualHost 127.0.0.1:8080
 Listen 127.0.0.1:8080
-```
-> Please note: you have to delete the following lines if they are contained in your ports configuration file:
-> ```
-NameVirtualHost *:8080
-Listen 8080
+
+NameVirtualHost *:8800
+Listen 8800
 ```
 
 It's also needed to change the Apache sites configuration to make CKAN accesible only locally. In order to achieve this, modify the `/etc/apache2/sites-available/ckan_default` file and replace the following line:
@@ -44,7 +43,7 @@ by this one:
 <VirtualHost 127.0.0.1:8080>
 ```
 
-Additionally, you have to modify your Nginx sites configuration. Modify the `/etc/nginx/sites-available/ckan` file and replace its content by the following one:
+Additionally, you have to modify your Nginx sites configuration. Modify the `/etc/nginx/sites-available/ckan` file and replace its content by the following one. As can be seen, the proxy adds the `X-Url-Scheme` header to set the protocol:
 
 ```
 proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
@@ -71,6 +70,15 @@ server {
         # proxy_ignore_headers X-Accel-Expires Expires Cache-Control;
     }
 
+}
+```
+
+> Optionally, you can create another server listening on the port `80` (HTTP) to redirect the users to the secure version. To do so, add the following content to the `/etc/nginx/sites-available/ckan` file:
+```
+server {
+    listen 80;
+    server_name <YOUR_SERVER_NAME>;
+    rewrite ^ https://$server_name$request_uri? permanent;
 }
 ```
 
