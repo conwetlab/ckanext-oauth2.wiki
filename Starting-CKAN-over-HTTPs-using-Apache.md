@@ -10,7 +10,7 @@ $ sudo service nginx stop
 $ sudo update-rc.d -f nginx remove
 ```
 
-Once that the Nginx server is stopped, we should modify the Apache configuration. First, modify the `/etc/apache2/ports.conf` file and replace the following two lines:
+Once that the Nginx server is stopped, we should modify the Apache configuration. First, modify the file `/etc/apache2/ports.conf` and replace the following two lines:
 
 ```
 NameVirtualHost *:8080
@@ -27,7 +27,7 @@ NameVirtualHost *:80
 Listen 80
 ```
 
-Then, we have to modify the site configuration. To do so, we have to modify the `/etc/apache2/sites-available/ckan_default` file and replace its content by the following one:
+Then, we have to modify the site configuration. To do so, open the file `/etc/apache2/sites-available/ckan_default` and replace its content by the following one:
 
 ```
 WSGISocketPrefix /var/run/wsgi
