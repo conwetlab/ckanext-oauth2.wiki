@@ -22,6 +22,9 @@ by these ones:
 ```
 NameVirtualHost *:443
 Listen 443
+
+NameVirtualHost *:80
+Listen 80
 ```
 
 Then, we have to modify the site configuration. To do so, we have to modify the `/etc/apache2/sites-available/ckan_default` file and replace its content by the following one:
@@ -56,6 +59,11 @@ WSGISocketPrefix /var/run/wsgi
         SSLOptions +StdEnvVars +StrictRequire
     </Location>
 
+</VirtualHost>
+
+<VirtualHost 0.0.0.0:80>
+    ServerName <YOUR_HOST>
+    Redirect permanent / https://<YOUR_HOST>/
 </VirtualHost>
 ```
 
