@@ -10,3 +10,5 @@ Then, you can enable CKAN over HTTPs following one of these tutorials:
 3. [Starting CKAN over HTTPs using Apache and Nginx](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs-using-Apache-and-Nginx)
 
 **Note**: We recommend you to use the first tutorial, since the use of the Nginx cache can cause some problems.
+
+**Note 2**: These tutorials imply modifying some files so we recommend you to **back up** these files before modifying them. 
