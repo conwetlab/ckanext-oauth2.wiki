@@ -20,8 +20,8 @@ Listen 8080
 by these ones:
 
 ```
-# NameVirtualHost *:8080
-# Listen 8080
+NameVirtualHost *:443
+Listen 443
 ```
 
 Then, we have to modify the site configuration. To do so, we have to modify the `/etc/apache2/sites-available/ckan_default` file and replace its content by the following one:
