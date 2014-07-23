@@ -20,11 +20,9 @@ Listen 8080
 by these ones:
 
 ```
+# CKAN
 NameVirtualHost *:443
 Listen 443
-
-NameVirtualHost *:80
-Listen 80
 ```
 
 Then, we have to modify the site configuration. To do so, open the file `/etc/apache2/sites-available/ckan_default` and replace its content by the following one:
@@ -60,10 +58,19 @@ WSGISocketPrefix /var/run/wsgi
     </Location>
 
 </VirtualHost>
+```
 
+> Optionally, you can create a second server listening on the port 80 (HTTP) to redirect users automatically to the secure version. To achieve this, **add** the following content to the file `/etc/apache2/ports.conf`:
+```
+NameVirtualHost *:80
+Listen 80
+```
+and the next lines to the file `/etc/apache2/sites-available/ckan_default`:
+```
+# Redirection to the secure version
 <VirtualHost 0.0.0.0:80>
-    ServerName <YOUR_HOST>
-    Redirect permanent / https://<YOUR_HOST>/
+    ServerName perseo.ls.fi.upm.es
+    Redirect permanent / https://perseo.ls.fi.upm.es/
 </VirtualHost>
 ```
 
