@@ -23,7 +23,7 @@ Now, you have to execute the following command to start the uWSGI process. Take 
 $ uwsgi --ini-paste /etc/ckan/default/production.ini --chmod-socket=666
 ```
 
-Once that the uWSGI process is running, you have to edit the NGINX sites configuration. To do so, please edit the `/etc/nginx/sites-available/ckan` file and replace its content by the following one:
+Once that the uWSGI process is running, you have to edit the NGINX sites configuration. To do so, please edit the file `/etc/nginx/sites-available/ckan` and replace its content by the following one:
 
 ```
 uwsgi_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
