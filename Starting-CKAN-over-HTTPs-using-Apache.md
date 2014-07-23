@@ -1,4 +1,4 @@
-CKAN uses Nginx and Apache2 by default. However, in this case you will learn how to deploy a CKAN over HTTPs using only an Apache server (Nginx is used only as a cache server, so do not worry). To do so, first of all you have to stop the Nginx server:
+CKAN uses Nginx and Apache2 by default. However, in this case you will learn how to deploy a CKAN over HTTPs using only an Apache server (Nginx is only used as a cache server, so do not worry). To do so, first of all you have to stop the Nginx server:
 
 ```
 $ sudo service nginx stop
