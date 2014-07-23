@@ -3,7 +3,7 @@ If you like, you can also use Apache and Nginx to start your CKAN instance over 
 * Apache will be listening **locally** on the port `8080` (HTTP).
 * Nginx will be listening on the port `443` (HTTPs) and will proxy all the request to Apache.
 
-First of all, you have to modify the `/etc/ckan/default/apache.wsgi` file and replace its content by the following one:
+First of all, you have to modify the file `/etc/ckan/default/apache.wsgi` and replace its content by the following one:
 
 ```
 import os
@@ -27,14 +27,16 @@ As can be seen, the application returned is manipulated and `wsgi.url_scheme` is
 Then, modify your Apache ports configuration (`/etc/apache2/ports.conf`) and replace its content by the following one. This configuration avoids Apache to listen on the port `443` and ensures that CKAN is only accesible locally:
 
 ```
+# CKAN
 NameVirtualHost 127.0.0.1:8080
 Listen 127.0.0.1:8080
 
+# DataPusher
 NameVirtualHost *:8800
 Listen 8800
 ```
 
-It's also needed to change the Apache sites configuration to make CKAN accesible only locally. In order to achieve this, modify the `/etc/apache2/sites-available/ckan_default` file and replace the following line:
+It's also needed to change the Apache sites configuration to make CKAN accesible only locally. In order to achieve this, modify the file `/etc/apache2/sites-available/ckan_default` and replace the following line:
 ```
 <VirtualHost *:8080>
 ```
@@ -43,7 +45,7 @@ by this one:
 <VirtualHost 127.0.0.1:8080>
 ```
 
-Additionally, you have to modify your Nginx sites configuration. Modify the `/etc/nginx/sites-available/ckan` file and replace its content by the following one. As can be seen, the proxy adds the `X-Url-Scheme` header to set the protocol:
+Additionally, you have to modify your Nginx sites configuration. Modify the file `/etc/nginx/sites-available/ckan` and replace its content by the following one. As can be seen, the proxy adds the `X-Url-Scheme` header to set the protocol:
 
 ```
 proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
