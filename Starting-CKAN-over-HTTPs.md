@@ -1,4 +1,4 @@
-First of all, and if you want DataPuser to continue working, you must modify your `/etc/ckan/default/production.ini` file and set the setting `ckan.site_url` properly:
+First of all, and if you want DataPuser to continue working, you must modify the file `/etc/ckan/default/production.ini` and set the setting `ckan.site_url` properly:
 ```
 ckan.site_url = https://YOUR_SECURE_CKAN_INSTANCE_HOST:YOUR_SECURE_CKAN_INSTANCE_PORT
 ```
