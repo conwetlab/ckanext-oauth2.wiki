@@ -70,7 +70,6 @@ WSGISocketPrefix /var/run/wsgi
 Finally, run these commands:
 
 ```
-$ sudo a2enmod rewrite
 $ sudo a2enmod ssl
 $ sudo service apache2 restart
 ```
