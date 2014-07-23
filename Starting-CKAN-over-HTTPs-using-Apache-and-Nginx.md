@@ -75,7 +75,7 @@ server {
 }
 ```
 
-> Optionally, you can create another server listening on the port `80` (HTTP) to redirect the users to the secure version. To do so, add the following content to the `/etc/nginx/sites-available/ckan` file:
+> Optionally, you can create another server listening on the port `80` (HTTP) to redirect the users to the secure version. To do so, add the following content to the file `/etc/nginx/sites-available/ckan`:
 ```
 server {
     listen 80;
