@@ -8,7 +8,7 @@ Once that the site has been disabled, **enter your virtuanenv** and install `uws
 $ pip install uwsgi
 ```
 
-Then, edit your `production.ini` file, located generally in `etc/ckan/default` and add the following lines at the end:
+Then, edit your file `production.ini`, located generally in `etc/ckan/default` and add the following lines at the end:
 
 ```
 [uwsgi]
