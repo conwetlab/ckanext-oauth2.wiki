@@ -22,7 +22,7 @@ def application(environ, start_response):
     return _application(environ, start_response)
 ```
 
-As can be seen, the application returned is manipulated and `wsgi.url_scheme` is changed according to the `X_URL_SCHEME` header. This header will be set by the proxy as you will see in the next lines. 
+As can be seen, the returned application is manipulated and `wsgi.url_scheme` is changed according to the `X_URL_SCHEME` header. This header will be set by the proxy as you will see in the next lines. 
 
 Then, modify your Apache ports configuration (`/etc/apache2/ports.conf`) and replace its content by the following one. This configuration avoids Apache to listen on the port `443` and ensures that CKAN is only accesible locally:
 
