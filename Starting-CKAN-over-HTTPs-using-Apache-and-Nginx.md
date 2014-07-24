@@ -22,7 +22,7 @@ def application(environ, start_response):
     return _application(environ, start_response)
 ```
 
-As can be seen, the returned application is manipulated and `wsgi.url_scheme` is changed according to the `X_URL_SCHEME` header. This header will be set by the proxy as you will see in the next lines. 
+As can be seen, the returned application is manipulated and `wsgi.url_scheme` is changed according to the header `X_URL_SCHEME`. This header will be set by the proxy as you will see in the next lines. 
 
 Then, modify your Apache ports configuration (`/etc/apache2/ports.conf`) and replace its content by the following one. This configuration avoids Apache to listen on the port `443` and ensures that CKAN is only accesible locally:
 
@@ -45,7 +45,7 @@ by this one:
 <VirtualHost 127.0.0.1:8080>
 ```
 
-Additionally, you have to modify your Nginx sites configuration. Modify the file `/etc/nginx/sites-available/ckan` and replace its content by the following one. As can be seen, the proxy adds the `X-Url-Scheme` header to set the protocol:
+Additionally, you have to modify your Nginx sites configuration. Modify the file `/etc/nginx/sites-available/ckan` and replace its content by the following one. As can be seen, the proxy adds the header `X-Url-Scheme` to set the protocol:
 
 ```
 proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
