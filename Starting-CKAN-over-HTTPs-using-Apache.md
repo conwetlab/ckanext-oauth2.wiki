@@ -69,8 +69,8 @@ and the next lines to the file `/etc/apache2/sites-available/ckan_default`:
 ```
 # Redirection to the secure version
 <VirtualHost 0.0.0.0:80>
-    ServerName perseo.ls.fi.upm.es
-    Redirect permanent / https://perseo.ls.fi.upm.es/
+    ServerName <SERVER_NAME>
+    Redirect permanent / https://<SERVER_NAME>/
 </VirtualHost>
 ```
 
