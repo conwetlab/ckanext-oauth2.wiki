@@ -1,4 +1,4 @@
-Nginx is used together with CKAN in order to get a cache system. If you don't want to loose this cache system, you can also start a CKAN instance using only a Nginx server. To do so, first of all you have to avoid Apache to start the CKAN instance. You can do it by running the following command:
+Nginx is used together with CKAN in order to get a cache system. If you don't want to use this cache system, you can also start a CKAN instance using only a Nginx server. To do so, first of all, you need to disable the Apache CKAN instance. You can do it by running the following command:
 ```
 $ sudo a2dissite ckan_default
 ```
