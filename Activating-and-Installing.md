@@ -2,10 +2,11 @@ To install the plugin, **enter your virtualenv**, download the source and instal
 
 ```
 $ git clone https://github.com/conwetlab/ckanext-oauth2
+$ cd ckanext-oauth2
 $ python setup.py develop
 ```
 
-Add the following to your CKAN `.ini` file:
+Add the following to your CKAN `.ini` (generally `/etc/ckan/default/production.ini`) file:
 
 ```
 ckan.plugins = oauth2 <other-plugins>
