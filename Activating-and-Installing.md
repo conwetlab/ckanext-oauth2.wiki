@@ -1,6 +1,7 @@
 To install the plugin, **enter your virtualenv**, download the source and install it:
 
 ```
+$ cd /usr/lib/ckan/default/src/ckan/ckanext/
 $ git clone https://github.com/conwetlab/ckanext-oauth2
 $ cd ckanext-oauth2
 $ python setup.py develop
