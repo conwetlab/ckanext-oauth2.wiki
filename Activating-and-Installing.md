@@ -32,4 +32,8 @@ ckan.oauth2.authorization_header = OAUTH2_HEADER
 
 **Additional notes**:
 * This extension only works when your CKAN instance is working over HTTPS, since OAuth 2.0 depends on it. You can follow the [Starting CKAN over HTTPs tutorial](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs) to learn how to do that. 
+* You can run the extension without using HTTP by editing the file `/etc/apache2/envvars` and adding the following environment variable:
+```
+OAUTHLIB_INSECURE_TRANSPORT=True
+```
 * The callback URL that you should set on your OAuth 2.0 is: `https://YOUR_CKAN_INSTANCE/oauth2/callback`, replacing `YOUR_CKAN_INSTANCE` by the machine and port where your CKAN instance is running. 
