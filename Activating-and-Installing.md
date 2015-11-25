@@ -1,10 +1,15 @@
-To install the plugin, **enter your virtualenv**, download the source and install it. You should download the plugin in the `ckanext` folder of your CKAN instace. Generally, it's in `/usr/lib/ckan/default/src/ckan/ckanext/`:
+To install the plugin, **enter your virtualenv** and install the package using `pip` as follows:
 
 ```
-$ git clone https://github.com/conwetlab/ckanext-oauth2
-$ cd ckanext-oauth2
-$ python setup.py install
+pip install ckanext-oauth2
 ```
+> **Note**: The code available at PyPi is not ready to be used with the FIWARE IdM. In case you are using FIWARE as OAuth2 provider, you have to manually install the version uploaded to the `fiware-migration` branch. To do so:
+> ```
+> $ git clone https://github.com/conwetlab/ckanext-oauth2
+> $ cd ckanext-oauth2
+> $ git checkout fiware-migration
+> $ python setup.py install
+> ```
 
 Add the following to your CKAN `.ini` (generally `/etc/ckan/default/production.ini`) file:
 
@@ -33,6 +38,6 @@ ckan.oauth2.authorization_header = OAUTH2_HEADER
 * This extension only works when your CKAN instance is working over HTTPS, since OAuth 2.0 depends on it. You can follow the [Starting CKAN over HTTPs tutorial](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs) to learn how to do that. 
 * You can run the extension without using HTTPs by editing the file `/etc/apache2/envvars` and adding the following environment variable:
 ```
-OAUTHLIB_INSECURE_TRANSPORT=True
+export OAUTHLIB_INSECURE_TRANSPORT=True
 ```
 * The callback URL that you should set on your OAuth 2.0 is: `https://YOUR_CKAN_INSTANCE/oauth2/callback`, replacing `YOUR_CKAN_INSTANCE` by the machine and port where your CKAN instance is running. 
