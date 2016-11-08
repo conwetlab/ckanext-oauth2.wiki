@@ -7,7 +7,7 @@ pip install ckanext-oauth2
 > ```
 > $ git clone https://github.com/conwetlab/ckanext-oauth2
 > $ cd ckanext-oauth2
-> $ git checkout fiware-migration
+> $ git checkout fiware_migration
 > $ python setup.py install
 > ```
 
