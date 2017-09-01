@@ -35,6 +35,8 @@ ckan.oauth2.authorization_header = OAUTH2_HEADER
 ```
 
 > **Note**: In case you are using FIWARE as OAuth2 provider, this is the concrete oauth2 configuration you should use (e.g. using Fiware lab):
+
+```
 ## OAuth2 configuration
 ckan.oauth2.logout_url = /user/logged_out
 ckan.oauth2.register_url = https://account.lab.fiware.org/users/sign_up
