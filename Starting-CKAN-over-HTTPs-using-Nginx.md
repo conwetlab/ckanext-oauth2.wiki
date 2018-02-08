@@ -1,9 +1,11 @@
 Nginx is used together with CKAN in order to get a cache system. If you don't want to use this cache system, you can also start a CKAN instance using only a Nginx server. To do so, first of all, you need to disable the Apache CKAN instance. You can do it by running the following command:
+
 ```
 $ sudo a2dissite ckan_default
 ```
 
 Once that the site has been disabled, **enter your virtuanenv** and install `uwsgi`:
+
 ```
 $ pip install uwsgi
 ```
@@ -23,9 +25,9 @@ Now, you have to execute the following command to start the uWSGI process. Take 
 $ uwsgi --ini-paste /etc/ckan/default/production.ini --chmod-socket=666
 ```
 
-Once that the uWSGI process is running, you have to edit the NGINX sites configuration. To do so, please edit the file `/etc/nginx/sites-available/ckan` and replace its content by the following one:
+Once that the uWSGI process is running, you have to edit the Nginx sites configuration. To do so, please edit the file `/etc/nginx/sites-available/ckan` and replace its content by the following one:
 
-```
+```nginx
 uwsgi_cache_path /tmp/nginx_cache levels=1:2 keys_zone=cache:30m max_size=250m;
 
 server {
@@ -62,10 +64,9 @@ server {
 ```
 
 Finally, reload your Nginx server in order to read the new configuration:
+
 ```
 $ sudo service nginx reload
 ```
 
 That's all! You will be able now to access your CKAN instance via HTTPs. 
-
-
