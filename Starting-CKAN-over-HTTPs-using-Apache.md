@@ -5,21 +5,21 @@ $ sudo service nginx stop
 ```
 
 > Take into account that the nginx service will start every time you reboot your machine. If you want to avoid this, please execute the following command:
-
+>
 > ```
-$ sudo update-rc.d -f nginx remove
-```
+> $ sudo update-rc.d -f nginx remove
+> ```
 
 Once that the Nginx server is stopped, we should modify the Apache configuration. First, modify the file `/etc/apache2/ports.conf` and replace the following two lines:
 
-```
+```apache
 NameVirtualHost *:8080
 Listen 8080
 ```
 
-by these ones:
+by these other ones:
 
-```
+```apache
 # CKAN
 NameVirtualHost *:443
 Listen 443
@@ -27,7 +27,7 @@ Listen 443
 
 Then, we have to modify the site configuration. To do so, open the file `/etc/apache2/sites-available/ckan_default` and replace its content by the following one:
 
-```
+```apache
 WSGISocketPrefix /var/run/wsgi
 <VirtualHost 0.0.0.0:443>
 
@@ -60,18 +60,21 @@ WSGISocketPrefix /var/run/wsgi
 ```
 
 > Optionally, you can create a second server listening on the port 80 (HTTP) to redirect users automatically to the secure version. To achieve this, **add** the following content to the file `/etc/apache2/ports.conf`:
-```
-NameVirtualHost *:80
-Listen 80
-```
-and the next lines to the file `/etc/apache2/sites-available/ckan_default`:
-```
-# Redirection to the secure version
-<VirtualHost 0.0.0.0:80>
-    ServerName <SERVER_NAME>
-    Redirect permanent / https://<SERVER_NAME>/
-</VirtualHost>
-```
+>
+> ```apache
+> NameVirtualHost *:80
+> Listen 80
+> ```
+>
+> and the next lines to the file `/etc/apache2/sites-available/ckan_default`:
+>
+> ```apache
+> # Redirection to the secure version
+> <VirtualHost 0.0.0.0:80>
+>     ServerName <SERVER_NAME>
+>     Redirect permanent / https://<SERVER_NAME>/
+> </VirtualHost>
+> ```
 
 Finally, run these commands:
 
