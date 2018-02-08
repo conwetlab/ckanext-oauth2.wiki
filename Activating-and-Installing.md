@@ -3,13 +3,6 @@ To install the plugin, **enter your virtualenv** and install the package using `
 ```
 pip install ckanext-oauth2
 ```
-> **Note**: The code available at PyPi is not ready to be used with the FIWARE IdM. In case you are using FIWARE as OAuth2 provider, you have to manually install the version uploaded to the `fiware-migration` branch. To do so:
-> ```
-> $ git clone https://github.com/conwetlab/ckanext-oauth2
-> $ cd ckanext-oauth2
-> $ git checkout fiware_migration
-> $ python setup.py install
-> ```
 
 Add the following to your CKAN `.ini` (generally `/etc/ckan/default/production.ini`) file:
 
@@ -34,7 +27,7 @@ ckan.oauth2.profile_api_mail_field = JSON_FIELD_TO_FIND_THE_USER_MAIL
 ckan.oauth2.authorization_header = OAUTH2_HEADER
 ```
 
-> **Note**: In case you are using FIWARE as OAuth2 provider, this is the concrete oauth2 configuration you should use (e.g. using Fiware lab):
+> **Note**: In case you are using FIWARE as OAuth2 provider, this is the concrete oauth2 configuration you should use (e.g. using FIWARE lab):
 
 ```
 ## OAuth2 configuration
@@ -52,12 +45,12 @@ ckan.oauth2.rememberer_name = auth_tkt
 ckan.oauth2.profile_api_user_field = id
 ckan.oauth2.profile_api_fullname_field = displayName
 ckan.oauth2.profile_api_mail_field = email
-ckan.oauth2.authorization_header = Bearer
+ckan.oauth2.authorization_header = Authorization
 ```
 
 **Additional notes**:
 * This extension only works when your CKAN instance is working over HTTPS, since OAuth 2.0 depends on it. You can follow the [Starting CKAN over HTTPs tutorial](https://github.com/conwetlab/ckanext-oauth2/wiki/Starting-CKAN-over-HTTPs) to learn how to do that. 
-* You can run the extension without using HTTPs by editing the file `/etc/apache2/envvars` and adding the following environment variable, or directly exporting the variable in the shell if you are executing development server with "paster serve ..." :
+* You can run the extension to connect to a OAuth2 server using HTTP, or to a server using an invalid certificate (e.g. a self-signed one), by editing the file `/etc/apache2/envvars` and adding the following environment variable, or directly exporting the variable in the shell if you are executing development server with "paster serve ..." :
 ```
 export OAUTHLIB_INSECURE_TRANSPORT=True
 ```
