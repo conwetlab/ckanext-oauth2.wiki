@@ -10,7 +10,6 @@ Add the following to your CKAN `.ini` (generally `/etc/ckan/default/production.i
 ckan.plugins = oauth2 <other-plugins>
 
 ## OAuth2 configuration
-ckan.oauth2.logout_url = /user/logged_out
 ckan.oauth2.register_url = https://YOUR_OAUTH_SERVICE/users/sign_up
 ckan.oauth2.reset_url = https://YOUR_OAUTH_SERVICE/users/password/new
 ckan.oauth2.edit_url = https://YOUR_OAUTH_SERVICE/settings
@@ -31,7 +30,6 @@ ckan.oauth2.authorization_header = OAUTH2_HEADER
 >
 > ```
 > ## OAuth2 configuration
-> ckan.oauth2.logout_url = /user/logged_out
 > ckan.oauth2.register_url = https://account.lab.fiware.org/users/sign_up
 > ckan.oauth2.reset_url = https://account.lab.fiware.org/users/password/new
 > ckan.oauth2.edit_url = https://account.lab.fiware.org/settings
@@ -52,7 +50,6 @@ ckan.oauth2.authorization_header = OAUTH2_HEADER
 >
 > ```
 > ## OAuth2 configuration
-> ckan.oauth2.logout_url = /user/logged_out
 > ckan.oauth2.authorization_endpoint = https://accounts.google.com/o/oauth2/auth
 > ckan.oauth2.token_endpoint = https://accounts.google.com/o/oauth2/token
 > ckan.oauth2.profile_api_url = https://www.googleapis.com/oauth2/v1/userinfo
