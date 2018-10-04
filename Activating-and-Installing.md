@@ -40,8 +40,7 @@ ckan.oauth2.authorization_header = OAUTH2_HEADER
 > ckan.oauth2.client_id = YOUR_CLIENT_ID
 > ckan.oauth2.client_secret = YOUR_CLIENT_SECRET
 > ckan.oauth2.scope = all_info
-> ckan.oauth2.profile_api_user_field = id
-> ckan.oauth2.profile_api_fullname_field = displayName
+> ckan.oauth2.profile_api_user_field = username
 > ckan.oauth2.profile_api_mail_field = email
 > ckan.oauth2.authorization_header = Authorization
 > ```
@@ -86,4 +85,4 @@ You can also use environment variables to configure this plugin, the name of the
 export OAUTHLIB_INSECURE_TRANSPORT=True
 ```
 * The callback URL that you should set on your OAuth 2.0 is: `https://YOUR_CKAN_INSTANCE/oauth2/callback`, replacing `YOUR_CKAN_INSTANCE` by the machine and port where your CKAN instance is running.
-* If you are connecting to FIWARE KeyRock v6 or v5, you have to set `ckan.oauth2.legacy_idm` to `true`.
+* If you are connecting to FIWARE KeyRock v6 or v5, you have to set `ckan.oauth2.legacy_idm` to `true` and `ckan.oauth2.profile_api_fullname_field` to `displayName`
